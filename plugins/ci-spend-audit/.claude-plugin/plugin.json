@@ -1,0 +1,18 @@
+{
+  "name": "ci-spend-audit",
+  "description": "Find where GitHub Actions minutes actually go and cut them without losing test coverage. Per-job rounding, the measurement traps, and a fix catalogue with the trap in each.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Huiyan Wan"
+  },
+  "repository": "https://github.com/wan-huiyan/ci-spend-audit",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "github-actions",
+    "ci-cd",
+    "cost-optimization",
+    "devops",
+    "billing"
+  ]
+}

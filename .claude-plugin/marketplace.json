@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-ci-spend-audit",
+  "description": "GitHub Actions spend auditing for Claude Code.",
+  "owner": {
+    "name": "Huiyan Wan"
+  },
+  "plugins": [
+    {
+      "name": "ci-spend-audit",
+      "source": "./plugins/ci-spend-audit",
+      "description": "Find where GitHub Actions minutes actually go and cut them without losing test coverage. Per-job rounding, the measurement traps, and a fix catalogue with the trap in each.",
+      "version": "1.0.0"
+    }
+  ]
+}
