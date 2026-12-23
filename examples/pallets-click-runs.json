@@ -1,0 +1,492 @@
+[
+  {
+    "id": 51261460874,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-23T06:00:24Z",
+    "billed_min": 26,
+    "job_seconds": 708,
+    "n_jobs": 24
+  },
+  {
+    "id": 51206307777,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-23T00:16:06Z",
+    "billed_min": 1,
+    "job_seconds": 5,
+    "n_jobs": 1
+  },
+  {
+    "id": 50986126799,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-22T06:00:39Z",
+    "billed_min": 25,
+    "job_seconds": 659,
+    "n_jobs": 24
+  },
+  {
+    "id": 50933304586,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-22T00:16:14Z",
+    "billed_min": 1,
+    "job_seconds": 7,
+    "n_jobs": 1
+  },
+  {
+    "id": 50739507642,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-21T06:00:31Z",
+    "billed_min": 26,
+    "job_seconds": 682,
+    "n_jobs": 24
+  },
+  {
+    "id": 50699845475,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-21T00:17:24Z",
+    "billed_min": 1,
+    "job_seconds": 6,
+    "n_jobs": 1
+  },
+  {
+    "id": 50600738030,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-20T08:15:26Z",
+    "billed_min": 1,
+    "job_seconds": 21,
+    "n_jobs": 1
+  },
+  {
+    "id": 50600737927,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-20T08:15:26Z",
+    "billed_min": 12,
+    "job_seconds": 351,
+    "n_jobs": 10
+  },
+  {
+    "id": 50600637641,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-20T08:14:27Z",
+    "billed_min": 10,
+    "job_seconds": 229,
+    "n_jobs": 10
+  },
+  {
+    "id": 50600637621,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-20T08:14:27Z",
+    "billed_min": 1,
+    "job_seconds": 27,
+    "n_jobs": 1
+  },
+  {
+    "id": 50588779902,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-20T06:00:33Z",
+    "billed_min": 25,
+    "job_seconds": 659,
+    "n_jobs": 24
+  },
+  {
+    "id": 50558360816,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-20T00:16:36Z",
+    "billed_min": 1,
+    "job_seconds": 5,
+    "n_jobs": 1
+  },
+  {
+    "id": 50451893864,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-19T06:00:46Z",
+    "billed_min": 26,
+    "job_seconds": 729,
+    "n_jobs": 24
+  },
+  {
+    "id": 50416632828,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-19T00:15:20Z",
+    "billed_min": 1,
+    "job_seconds": 5,
+    "n_jobs": 1
+  },
+  {
+    "id": 50236532765,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-18T06:00:36Z",
+    "billed_min": 26,
+    "job_seconds": 698,
+    "n_jobs": 24
+  },
+  {
+    "id": 50190751416,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-18T00:16:11Z",
+    "billed_min": 1,
+    "job_seconds": 7,
+    "n_jobs": 1
+  },
+  {
+    "id": 49988255406,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-17T06:00:31Z",
+    "billed_min": 26,
+    "job_seconds": 712,
+    "n_jobs": 24
+  },
+  {
+    "id": 49939547153,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-17T00:15:25Z",
+    "billed_min": 1,
+    "job_seconds": 6,
+    "n_jobs": 1
+  },
+  {
+    "id": 49731064114,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-16T06:00:29Z",
+    "billed_min": 25,
+    "job_seconds": 693,
+    "n_jobs": 24
+  },
+  {
+    "id": 49682239791,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-16T00:19:18Z",
+    "billed_min": 1,
+    "job_seconds": 6,
+    "n_jobs": 1
+  },
+  {
+    "id": 49475652125,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-15T06:00:50Z",
+    "billed_min": 26,
+    "job_seconds": 751,
+    "n_jobs": 24
+  },
+  {
+    "id": 49428319915,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-15T00:21:43Z",
+    "billed_min": 1,
+    "job_seconds": 7,
+    "n_jobs": 1
+  },
+  {
+    "id": 49223719440,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-14T06:00:52Z",
+    "billed_min": 25,
+    "job_seconds": 693,
+    "n_jobs": 24
+  },
+  {
+    "id": 49184660587,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-14T00:23:15Z",
+    "billed_min": 1,
+    "job_seconds": 6,
+    "n_jobs": 1
+  },
+  {
+    "id": 49074465735,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-13T06:00:49Z",
+    "billed_min": 25,
+    "job_seconds": 674,
+    "n_jobs": 24
+  },
+  {
+    "id": 49045359559,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-13T00:23:20Z",
+    "billed_min": 1,
+    "job_seconds": 7,
+    "n_jobs": 1
+  },
+  {
+    "id": 48939261354,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-12T06:00:52Z",
+    "billed_min": 25,
+    "job_seconds": 656,
+    "n_jobs": 24
+  },
+  {
+    "id": 48905053822,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-12T00:20:51Z",
+    "billed_min": 1,
+    "job_seconds": 6,
+    "n_jobs": 1
+  },
+  {
+    "id": 48724963386,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-11T06:00:47Z",
+    "billed_min": 26,
+    "job_seconds": 682,
+    "n_jobs": 24
+  },
+  {
+    "id": 48680784614,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-11T00:21:07Z",
+    "billed_min": 1,
+    "job_seconds": 13,
+    "n_jobs": 1
+  },
+  {
+    "id": 48483946078,
+    "workflow": "Nightly tests",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-10T06:00:57Z",
+    "billed_min": 26,
+    "job_seconds": 734,
+    "n_jobs": 24
+  },
+  {
+    "id": 48441361586,
+    "workflow": "pre-commit",
+    "event": "push",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:37:25Z",
+    "billed_min": 1,
+    "job_seconds": 25,
+    "n_jobs": 1
+  },
+  {
+    "id": 48441361458,
+    "workflow": "Tests",
+    "event": "push",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:37:25Z",
+    "billed_min": 10,
+    "job_seconds": 248,
+    "n_jobs": 10
+  },
+  {
+    "id": 48440998802,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:34:59Z",
+    "billed_min": 10,
+    "job_seconds": 242,
+    "n_jobs": 10
+  },
+  {
+    "id": 48440998771,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:34:59Z",
+    "billed_min": 1,
+    "job_seconds": 20,
+    "n_jobs": 1
+  },
+  {
+    "id": 48440640857,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:32:31Z",
+    "billed_min": 1,
+    "job_seconds": 24,
+    "n_jobs": 1
+  },
+  {
+    "id": 48440640855,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:32:31Z",
+    "billed_min": 10,
+    "job_seconds": 241,
+    "n_jobs": 10
+  },
+  {
+    "id": 48438833596,
+    "workflow": "Lock inactive closed issues",
+    "event": "schedule",
+    "conclusion": "success",
+    "created_at": "2026-12-10T00:20:27Z",
+    "billed_min": 1,
+    "job_seconds": 7,
+    "n_jobs": 1
+  },
+  {
+    "id": 48376197868,
+    "workflow": "Graph Update: uv in /. #1774271982",
+    "event": "dynamic",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:38:04Z",
+    "billed_min": 1,
+    "job_seconds": 39,
+    "n_jobs": 1
+  },
+  {
+    "id": 48376179477,
+    "workflow": "Tests",
+    "event": "push",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:37:59Z",
+    "billed_min": 10,
+    "job_seconds": 232,
+    "n_jobs": 10
+  },
+  {
+    "id": 48376179309,
+    "workflow": "pre-commit",
+    "event": "push",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:37:58Z",
+    "billed_min": 1,
+    "job_seconds": 41,
+    "n_jobs": 1
+  },
+  {
+    "id": 48375891546,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:36:33Z",
+    "billed_min": 1,
+    "job_seconds": 21,
+    "n_jobs": 1
+  },
+  {
+    "id": 48375891465,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:36:33Z",
+    "billed_min": 10,
+    "job_seconds": 240,
+    "n_jobs": 10
+  },
+  {
+    "id": 48373644778,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:25:34Z",
+    "billed_min": 1,
+    "job_seconds": 22,
+    "n_jobs": 1
+  },
+  {
+    "id": 48373644629,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:25:34Z",
+    "billed_min": 10,
+    "job_seconds": 256,
+    "n_jobs": 10
+  },
+  {
+    "id": 48371598021,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:15:28Z",
+    "billed_min": 1,
+    "job_seconds": 34,
+    "n_jobs": 1
+  },
+  {
+    "id": 48371594464,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "failure",
+    "created_at": "2026-12-09T18:15:28Z",
+    "billed_min": 10,
+    "job_seconds": 245,
+    "n_jobs": 10
+  },
+  {
+    "id": 48370254082,
+    "workflow": "pre-commit",
+    "event": "pull_request",
+    "conclusion": "success",
+    "created_at": "2026-12-09T18:08:51Z",
+    "billed_min": 1,
+    "job_seconds": 39,
+    "n_jobs": 1
+  },
+  {
+    "id": 48370253098,
+    "workflow": "Tests",
+    "event": "pull_request",
+    "conclusion": "failure",
+    "created_at": "2026-12-09T18:08:50Z",
+    "billed_min": 10,
+    "job_seconds": 232,
+    "n_jobs": 10
+  }
+]
