@@ -1,0 +1,7 @@
+Runner label of every job in the runs listed in pallets-click-runs.json
+(GET repos/pallets/click/actions/runs/{id}/jobs, field labels[0], read 2026-12-23)
+
+ubuntu-latest    357
+macos-latest     66
+windows-latest   38
+total            461

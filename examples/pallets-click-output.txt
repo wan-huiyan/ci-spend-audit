@@ -1,0 +1,20 @@
+$ python3 plugins/ci-spend-audit/skills/ci-spend-audit/scripts/billed_minutes.py --repo pallets/click --days 14 --json examples/pallets-click-runs.json
+# run 2026-12-23 17:57 UTC
+pallets/click: 49 runs created in the last 14 days
+  fetching jobs 25/49...
+  per-run rows written to examples/pallets-click-runs.json
+
+workflow                               outcome       runs   billed  per run
+Nightly tests                          success         14      358     25.6
+Tests                                  success          8       82     10.2
+Tests                                  failure          2       20     10.0
+Lock inactive closed issues            success         14       14      1.0
+pre-commit                             success         10       10      1.0
+Graph Update: uv in /. #1774271982     success          1        1      1.0
+
+TOTAL billed minutes in window: 485   (243/week at this rate)
+At $0.006/min: $1.46/week, $6/month
+  (standard Linux 2-core. Windows jobs cost about 1.7x that and macOS about 10x,
+   so re-run with --rate if this repo is not all Linux. Confirm the rate at
+   https://docs.github.com/en/billing/reference/actions-runner-pricing
+   -- every rate moved on 2026-01-01.)

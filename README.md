@@ -8,6 +8,68 @@ A Claude Code skill for finding where your GitHub Actions minutes actually go, a
 [![python](https://img.shields.io/badge/python-3.9--3.13-yellow)](https://www.python.org/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
 
+## One command, real output
+
+```bash
+git clone --depth 1 https://github.com/wan-huiyan/ci-spend-audit.git /tmp/ci-spend-audit
+python3 /tmp/ci-spend-audit/plugins/ci-spend-audit/skills/ci-spend-audit/scripts/billed_minutes.py --repo pallets/click --days 14
+```
+
+Run on the public repo [pallets/click](https://github.com/pallets/click) on 2026-12-23 ([full output](examples/pallets-click-output.txt), [one row per run](examples/pallets-click-runs.json)). Swap in your own `owner/name`; the numbers change with the day you run it.
+
+```
+pallets/click: 49 runs created in the last 14 days
+
+workflow                               outcome       runs   billed  per run
+Nightly tests                          success         14      358     25.6
+Tests                                  success          8       82     10.2
+Tests                                  failure          2       20     10.0
+Lock inactive closed issues            success         14       14      1.0
+pre-commit                             success         10       10      1.0
+Graph Update: uv in /. #1774271982     success          1        1      1.0
+
+TOTAL billed minutes in window: 485   (243/week at this rate)
+At $0.006/min: $1.46/week, $6/month
+```
+
+How to read it:
+
+- **Every job rounds up to a whole minute.** The 461 jobs in these runs took 211 minutes between them, but count as 485.
+- **One workflow is most of it.** Nightly tests account for 358 of the 485 minutes.
+- **The dollar lines assume Linux.** 104 of the 461 jobs ran on macOS or Windows ([runner counts](examples/pallets-click-runners.txt)), which cost more per minute.
+- **This is not a bill that project paid.** Standard runners are free for public repositories. These are the minutes counted the way GitHub bills a private one. This repo is not affiliated with pallets.
+
+Needs the [`gh` CLI](https://cli.github.com/), signed in, and Python 3.9 or newer.
+
+## In Claude Code
+
+Ask something like *"Our Actions bill has tripled and I need to explain it by Friday."* The skill runs the measurement above first, then works through the fixes.
+
+## Installation
+
+**Claude Code** (recommended), as two separate commands:
+
+```bash
+/plugin marketplace add wan-huiyan/ci-spend-audit
+```
+
+```bash
+/plugin install ci-spend-audit@wan-huiyan-ci-spend-audit
+```
+
+**Git clone** (always works):
+
+```bash
+git clone --depth 1 https://github.com/wan-huiyan/ci-spend-audit.git /tmp/ci-spend-audit   # skip if you cloned it above
+mkdir -p ~/.claude/skills && cp -R /tmp/ci-spend-audit/plugins/ci-spend-audit/skills/ci-spend-audit ~/.claude/skills/ci-spend-audit
+```
+
+**Cursor** (2.4+):
+
+```bash
+npx skills add wan-huiyan/ci-spend-audit --global
+```
+
 ## The finding this is built around
 
 When a CI bill gets attention, the first instinct — from the person paying, the person who owns the repo, and usually the assistant too — is **"we are running too many tests."**
@@ -17,65 +79,6 @@ In the audit this skill is built from, all 88 test modules CI ran were checked a
 The money was in **re-reading things that did not need reading** and **runs that should never have started**. Those two categories were a **62% cut to the cost of a push** with every assertion still intact.
 
 So this skill measures first and treats "delete tests" as the last resort, not the first idea — because it is the one change that trades money for risk.
-
-## Quick Start
-
-```
-You:    Our Actions bill has tripled and my manager wants it explained by Friday.
-
-Claude: [invokes ci-spend-audit]
-        Running the measurement first — billing is per JOB, rounded up to the
-        minute, so wall clock will mislead us.
-
-        python3 scripts/billed_minutes.py --days 7
-```
-
-```
-your-org/your-repo: 143 runs created in the last 7 days
-
-workflow                               outcome       runs   billed  per run
-test suite                             success         41      902     22.0
-test suite                             cancelled       28      406     14.5
-security scan                          success         39      351      9.0
-build & publish                        success         14       98      7.0
-label PRs                              success         21       21      1.0
-
-TOTAL billed minutes in window: 1778   (1778/week at this rate)
-At $0.006/min: $10.67/week, $46/month
-```
-
-```
-Claude: Two things stand out. 28 cancelled runs cost 406 minutes — those are runs a
-        newer push already superseded, and a concurrency group fixes that for free.
-        And "label PRs" bills 21 minutes to do 21 seconds of work, because every job
-        rounds up to a whole minute.
-
-        Neither is a test. Before we touch the suite, let me check what the
-        security scan is actually reading...
-```
-
-## Installation
-
-**Claude Code** (recommended):
-
-```bash
-/plugin marketplace add wan-huiyan/ci-spend-audit
-/plugin install ci-spend-audit@wan-huiyan-ci-spend-audit
-```
-
-**Git clone** (always works):
-
-```bash
-git clone https://github.com/wan-huiyan/ci-spend-audit.git ~/.claude/skills/ci-spend-audit
-```
-
-**Cursor** (2.4+):
-
-```bash
-npx skills add wan-huiyan/ci-spend-audit --global
-```
-
-Requires the [`gh` CLI](https://cli.github.com/), authenticated. Python 3.9+. No other dependencies.
 
 ## What You Get
 
@@ -92,7 +95,7 @@ Requires the [`gh` CLI](https://cli.github.com/), authenticated. Python 3.9+. No
 | First move | Open the billing page, look for the big number | Measure per-job billed minutes; find the concentration |
 | Cost model | Sum of run durations | `ceil(seconds/60)` **per job** — a 3-second job bills a full minute |
 | Where you look | The test suite, because it is the slowest thing | Whatever the measurement ranks first, which is usually not the suite |
-| Dollar figure | Whatever rate you remember | Today's published rate, with the OS multiplier applied |
+| Dollar figure | Whatever rate you remember | The published Linux rate by default; pass `--rate` for Windows or macOS |
 | A red check | A failure to investigate | Read the step name first — it may be a deliberate note |
 | A cancelled job | Retry it | Read its log — a retry cannot fix an out-of-memory kill |
 | Evidence | "We optimised CI" | One green run before, one green run after, same suite |
