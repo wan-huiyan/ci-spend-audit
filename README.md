@@ -43,7 +43,7 @@ Needs the [`gh` CLI](https://cli.github.com/), signed in, and Python 3.9 or newe
 
 ## In Claude Code
 
-Ask something like *"Our Actions bill has tripled and I need to explain it by Friday."* The skill runs the measurement above first, then works through the fixes, cheapest and safest first.
+Ask something like *"Our Actions bill has tripled and I need to explain it by Friday."* The skill runs the measurement above first, then works through the fixes.
 
 ## Installation
 
