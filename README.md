@@ -41,6 +41,49 @@ How to read it:
 
 Needs the [`gh` CLI](https://cli.github.com/), signed in, and Python 3.9 or newer.
 
+## One fix, before and after
+
+[context-police](https://github.com/wan-huiyan/context-police) is a public repo by the same author. Its workflow ran on `push` and on `pull_request`, so one commit on a pull request branch ran both test jobs twice. The fix is one line: `branches: [main]` under `push`, so a push runs the tests only on `main` and pull requests still run them.
+
+```yaml
+on:
+  push:
+    branches: [main]
+  pull_request:
+```
+
+[Pull request 18](https://github.com/wan-huiyan/context-police/pull/18) made the change. Two of its commits ran the same tests, one with the old workflow and one with the new:
+
+| Commit | Workflow | Runs | Jobs | Billed minutes |
+|---|---|---|---|---|
+| `81bb134` | old | [push](https://github.com/wan-huiyan/context-police/actions/runs/51573861291) and [pull request](https://github.com/wan-huiyan/context-police/actions/runs/51573871071) | 4 | 4 |
+| `5d02634` | new | [pull request](https://github.com/wan-huiyan/context-police/actions/runs/51574010607) | 2 | 2 |
+
+The figures come from the script in this repo, which prints every job:
+
+```bash
+python3 plugins/ci-spend-audit/skills/ci-spend-audit/scripts/run_cost.py --repo wan-huiyan/context-police \
+  OLD=51573861291 OLD=51573871071 NEW=51574010607
+```
+
+```
+OLD
+     1 min  (success  )     6s  test (22)
+     1 min  (success  )     8s  test (20)
+     1 min  (success  )     5s  test (22)
+     1 min  (success  )    11s  test (20)
+    ----------------------------------------------
+    4 billed minutes
+
+NEW
+     1 min  (success  )     8s  test (22)
+     1 min  (success  )    11s  test (20)
+    ----------------------------------------------
+    2 billed minutes
+```
+
+This repo is public, so its standard runners are free: the minutes are what a private repo would be billed. One pull request is a small sample. With the new workflow, a push to a branch with no pull request is not tested, and neither is a tag push.
+
 ## In Claude Code
 
 Ask something like *"Our Actions bill has tripled and I need to explain it by Friday."* The skill runs the measurement above first, then works through the fixes.
