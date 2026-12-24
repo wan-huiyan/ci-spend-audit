@@ -41,6 +41,44 @@ How to read it:
 
 Needs the [`gh` CLI](https://cli.github.com/), signed in, and Python 3.9 or newer.
 
+## One fix, before and after
+
+[context-police](https://github.com/wan-huiyan/context-police) is a public repo by the same author. Its workflow ran on `push` and on `pull_request`, so one commit on a pull request branch ran both test jobs twice. The fix is two lines: keep `pull_request`, and run `push` only for `main`.
+
+```yaml
+on:
+  push:
+    branches: [main]
+  pull_request:
+```
+
+**Before**, for one commit of [pull request #16](https://github.com/wan-huiyan/context-police/pull/16), runs [51482842491](https://github.com/wan-huiyan/context-police/actions/runs/51482842491) (push) and [51482847890](https://github.com/wan-huiyan/context-police/actions/runs/51482847890) (pull request):
+
+```
+BEFORE
+     1 min  (success  )    11s  test (20)
+     1 min  (success  )     7s  test (22)
+     1 min  (success  )     8s  test (20)
+     1 min  (success  )     5s  test (22)
+    ----------------------------------------------
+    4 billed minutes
+```
+
+**After:** _not measured yet. To be filled in from the first pull request that runs with the new workflow._
+
+<!-- AFTER-RUNS: paste the run_cost.py output here, with the run id and pull request number. -->
+
+To collect it, set `PR` to that pull request's number:
+
+```bash
+PR=
+sha=$(gh api repos/wan-huiyan/context-police/pulls/$PR --jq .head.sha)
+gh api "repos/wan-huiyan/context-police/actions/runs?head_sha=$sha" --jq '.workflow_runs[] | "\(.id) \(.event)"'
+python3 plugins/ci-spend-audit/skills/ci-spend-audit/scripts/run_cost.py --repo wan-huiyan/context-police AFTER=RUN_ID
+```
+
+Give `AFTER=RUN_ID` once for each run the second command lists. This repo is public, so its standard runners are free: the minutes are what a private repo would be billed. One pull request is a small sample, and a push to a branch with no pull request is no longer tested at all.
+
 ## In Claude Code
 
 Ask something like *"Our Actions bill has tripled and I need to explain it by Friday."* The skill runs the measurement above first, then works through the fixes.
