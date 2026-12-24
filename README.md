@@ -64,20 +64,26 @@ BEFORE
     4 billed minutes
 ```
 
-**After:** _not measured yet. To be filled in from the first pull request that runs with the new workflow._
+**After:** _not measured yet._ The run above had an older test set, so the fair comparison is between two commits of one later pull request that differ only in the workflow file and the changelog, and so run the same tests:
 
-<!-- AFTER-RUNS: paste the run_cost.py output here, with the run id and pull request number. -->
+| Commit | Workflow | Jobs expected |
+|---|---|---|
+| `81bb1347f2e9bb4ab8879e9e837f8484c390a582` | old | 4 (two runs) |
+| `5d0263482261fa33c470315c37692a9c959a8ab1` | new | 2 (one run) |
 
-To collect it, set `PR` to that pull request's number:
+<!-- AFTER-RUNS: paste the two run_cost.py outputs here, with the run ids and the pull request number. -->
+
+To collect them once that pull request has run both commits:
 
 ```bash
-PR=
-sha=$(gh api repos/wan-huiyan/context-police/pulls/$PR --jq .head.sha)
-gh api "repos/wan-huiyan/context-police/actions/runs?head_sha=$sha" --jq '.workflow_runs[] | "\(.id) \(.event)"'
-python3 plugins/ci-spend-audit/skills/ci-spend-audit/scripts/run_cost.py --repo wan-huiyan/context-police AFTER=RUN_ID
+for sha in 81bb1347f2e9bb4ab8879e9e837f8484c390a582 5d0263482261fa33c470315c37692a9c959a8ab1; do
+  echo "$sha"
+  gh api "repos/wan-huiyan/context-police/actions/runs?head_sha=$sha" --jq '.workflow_runs[] | "\(.id) \(.event)"'
+done
+python3 plugins/ci-spend-audit/skills/ci-spend-audit/scripts/run_cost.py --repo wan-huiyan/context-police OLD=RUN_ID NEW=RUN_ID
 ```
 
-Give `AFTER=RUN_ID` once for each run the second command lists. This repo is public, so its standard runners are free: the minutes are what a private repo would be billed. One pull request is a small sample, and a push to a branch with no pull request is no longer tested at all.
+Give `OLD=RUN_ID` once for each run of the first commit, and `NEW=RUN_ID` for the second. This repo is public, so its standard runners are free: the minutes are what a private repo would be billed. One pull request is a small sample. With the new workflow, a push to a branch with no pull request is not tested, and neither is a tag push.
 
 ## In Claude Code
 
