@@ -43,7 +43,7 @@ Needs the [`gh` CLI](https://cli.github.com/), signed in, and Python 3.9 or newe
 
 ## One fix, before and after
 
-[context-police](https://github.com/wan-huiyan/context-police) is a public repo by the same author. Its workflow ran on `push` and on `pull_request`, so one commit on a pull request branch ran both test jobs twice. The fix is two lines: keep `pull_request`, and run `push` only for `main`.
+[context-police](https://github.com/wan-huiyan/context-police) is a public repo by the same author. Its workflow ran on `push` and on `pull_request`, so one commit on a pull request branch ran both test jobs twice. The fix is one line: `branches: [main]` under `push`, so a push runs the tests only on `main` and pull requests still run them.
 
 ```yaml
 on:
